@@ -33,7 +33,7 @@ this is only the loader, not a c2! the artifact (libnettle-8.dll by default) exp
 
 - runs from DllMain which means it resolves ntdll by hashed name, spawns a worker thread, returns true, and the host keeps running
 
-- the import table is two DLLs and 24 plain functions (KERNEL32, msvcrt)´and every sensitive API which includes the fiber trio and the child spawn trio is resolved at runtime by hash lookup against ntdll/kernelbase/kernel32 exports, so nothing interesting appears in the IAT and nothing binds through a hooked import
+- the import table is two DLLs and 24 plain functions (KERNEL32, msvcrt) and every sensitive API which includes the fiber trio and the child spawn trio is resolved at runtime by hash lookup against ntdll/kernelbase/kernel32 exports, so nothing interesting appears in the IAT and nothing binds through a hooked import
 
 - the payload is encrypted when at rest with a ChaCha20 key and nonce freshly generated per build, deflated first, validated per round trip in the builder and it is carried in the file's PE overlay, after the last section, located at runtime from a trailer 16 bytes long. on disk the DLL is the size of a small library and the ciphertext is outside every section hash. at load the capsule is verified by SHA-256 against a value hardcoded into the binary before execution
 
