@@ -43,7 +43,7 @@ this is only the loader, not a c2! the artifact (libnettle-8.dll by default) exp
 
 - spoofing return address exec path syscalls are entered through a trampoline that pre pushes a chain of ret sites taken from ntdll/kernelbase/kernel32, hence a stack walk above a syscall sees signed module code at every hop instead of an anonymous alloc
 
-- the loader also tries some userland telemetry binding by clasically ret pat ching the host  ETW event write and AMSI scan entry points and forces a consistent AMSI state before the payload does anything, but this is really just well known
+- the loader also tries some userland telemetry binding by clasically ret patching the host ETW event write and AMSI scan entry points and forces a consistent AMSI state before the payload does anything, but this is really just well known and nothing special
 
 
 - lots of sleeping
