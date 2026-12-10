@@ -25,7 +25,7 @@
 
 ## About
 
-sideslip is a shellcode loader that ships as a Windows x64 proxy DLL where you give it a raw payload file and it gives you back a DLL that forwards its exports to a real library, carries the payload as encrypted ciphertext outside every PE section, and executes it from pages that are image backed of a signed system module
+sideslip is a shellcode loader that demonstrates a DLL sideproxying attack (a combination of DLL sideloading and DLL proxying) by shipping as a Windows x64 proxy DLL where you give it a raw payload file and it gives you back a DLL that forwards its exports to a real library, carries the payload as encrypted ciphertext outside every PE section, and executes it from pages that are image backed of a signed system module
 
 this is only the loader, not a c2! the artifact (libnettle-8.dll by default) expects to sit next to a host executable importing that name with the genuine library renamed beside it (libnettle_8.dll) and supplying that pair is your job
 
